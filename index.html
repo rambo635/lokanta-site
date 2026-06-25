@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LUXE Restaurant</title>
+
+<style>
+/* =====================
+   GENEL STİL
+===================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:#0d0d0d;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* =====================
+   NAVBAR
+===================== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  background:rgba(0,0,0,0.7);
+  backdrop-filter: blur(10px);
+  border-bottom:1px solid rgba(255,215,0,0.2);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 8%;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:bold;
+  color:gold;
+}
+
+nav ul{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+
+nav ul li{
+  cursor:pointer;
+  transition:.3s;
+}
+
+nav ul li:hover{
+  color:gold;
+}
+
+/* =====================
+   HERO
+===================== */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1555992336-03a23c5f9a7d?auto=format&fit=crop&w=1600&q=80') center/cover;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.hero h1{
+  font-size:50px;
+  color:gold;
+}
+
+.hero p{
+  margin:15px 0;
+  opacity:0.8;
+}
+
+.btn{
+  padding:10px 20px;
+  border:1px solid gold;
+  background:transparent;
+  color:gold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover{
+  background:gold;
+  color:#000;
+}
+
+/* =====================
+   SECTIONS
+===================== */
+section{
+  padding:80px 8%;
+}
+
+.title{
+  text-align:center;
+  font-size:32px;
+  margin-bottom:40px;
+  color:gold;
+}
+
+/* =====================
+   ABOUT
+===================== */
+.about p{
+  text-align:center;
+  max-width:800px;
+  margin:auto;
+  opacity:0.8;
+  line-height:1.6;
+}
+
+/* =====================
+   MENU
+===================== */
+.menu-buttons{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+
+.menu-buttons button{
+  padding:8px 15px;
+  border:1px solid gold;
+  background:transparent;
+  color:gold;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.menu-buttons button:hover,
+.menu-buttons button.active{
+  background:gold;
+  color:#000;
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:#1a1a1a;
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+  cursor:pointer;
+}
+
+.card:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 20px rgba(255,215,0,0.2);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:15px;
+}
+
+.price{
+  color:gold;
+  margin-top:10px;
+}
+
+/* =====================
+   GALLERY
+===================== */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+
+.gallery img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  transition:.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* =====================
+   REVIEWS
+===================== */
+.slider{
+  text-align:center;
+  max-width:700px;
+  margin:auto;
+  min-height:120px;
+}
+
+.review{
+  display:none;
+}
+
+.review.active{
+  display:block;
+}
+
+/* =====================
+   FORM
+===================== */
+form{
+  max-width:600px;
+  margin:auto;
+  display:grid;
+  gap:10px;
+}
+
+input,textarea{
+  padding:10px;
+  border:none;
+  outline:none;
+}
+
+input,textarea{
+  background:#1a1a1a;
+  color:#fff;
+}
+
+/* =====================
+   MAP
+===================== */
+.map{
+  height:300px;
+  background:#222;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:gold;
+}
+
+/* =====================
+   FOOTER
+===================== */
+footer{
+  text-align:center;
+  padding:20px;
+  border-top:1px solid rgba(255,215,0,0.2);
+  color:rgba(255,255,255,0.6);
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+.fade{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.8s ease;
+}
+
+.fade.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:768px){
+  .hero h1{font-size:32px;}
+  nav ul{display:none;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">LUXE</div>
+    <ul>
+      <li>Home</li>
+      <li>Menu</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Lüks Lezzet Deneyimi</h1>
+    <p>Modern & özel mutfak deneyimi</p>
+    <button class="btn">Rezervasyon Yap</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about fade">
+  <h2 class="title">Hakkımızda</h2>
+  <p>Restoranımız, dünya mutfağının en özel tatlarını modern sunumlarla birleştirerek sizlere eşsiz bir deneyim sunar.</p>
+</section>
+
+<!-- MENU -->
+<section class="fade">
+  <h2 class="title">Menü</h2>
+
+  <div class="menu-buttons">
+    <button class="active" onclick="filterMenu('all')">Tümü</button>
+    <button onclick="filterMenu('corba')">Çorbalar</button>
+    <button onclick="filterMenu('izgara')">Izgaralar</button>
+    <button onclick="filterMenu('ana')">Ana Yemek</button>
+    <button onclick="filterMenu('tatli')">Tatlılar</button>
+    <button onclick="filterMenu('icecek')">İçecekler</button>
+  </div>
+
+  <div class="menu-grid" id="menu">
+
+    <!-- ÇORBA -->
+    <div class="card corba">
+      <img src="https://source.unsplash.com/400x300/?soup" />
+      <div class="card-content">
+        <h3Mercimek Çorbası</h3>
+        <p>Geleneksel lezzet</p>
+        <div class="price">80₺</div>
+      </div>
+    </div>
+
+    <div class="card corba"><img src="https://source.unsplash.com/400x300/?tomato-soup"><div class="card-content"><h3>Domates Çorbası</h3><p>Ev yapımı</p><div class="price">75₺</div></div></div>
+    <div class="card corba"><img src="https://source.unsplash.com/400x300/?chicken-soup"><div class="card-content"><h3>Tavuk Çorbası</h3><p>Şifa deposu</p><div class="price">85₺</div></div></div>
+    <div class="card corba"><img src="https://source.unsplash.com/400x300/?lentil-soup"><div class="card-content"><h3>Ezogelin</h3><p>Baharatlı</p><div class="price">80₺</div></div></div>
+    <div class="card corba"><img src="https://source.unsplash.com/400x300/?mushroom-soup"><div class="card-content"><h3>Mantar Çorbası</h3><p>Kremalı</p><div class="price">90₺</div></div></div>
+    <div class="card corba"><img src="https://source.unsplash.com/400x300/?broccoli-soup"><div class="card-content"><h3>Brokoli Çorbası</h3><p>Sağlıklı</p><div class="price">90₺</div></div></div>
+
+    <!-- IZGARA -->
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?steak"><div class="card-content"><h3>Bonfile</h3><p>Izgara et</p><div class="price">350₺</div></div></div>
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?chicken-grill"><div class="card-content"><h3>Tavuk Izgara</h3><p>Özel soslu</p><div class="price">220₺</div></div></div>
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?kebab"><div class="card-content"><h3>Adana Kebap</h3><p>Acılı</p><div class="price">260₺</div></div></div>
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?lamb"><div class="card-content"><h3>Kuzu Şiş</h3><p>Yumuşak et</p><div class="price">300₺</div></div></div>
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?barbecue"><div class="card-content"><h3>BBQ Ribs</h3><p>Amerikan tarzı</p><div class="price">400₺</div></div></div>
+    <div class="card izgara"><img src="https://source.unsplash.com/400x300/?grilled-fish"><div class="card-content"><h3>Izgara Balık</h3><p>Taze</p><div class="price">280₺</div></div></div>
+
+    <!-- ANA YEMEK -->
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?pasta"><div class="card-content"><h3>Makarna</h3><p>İtalyan tarzı</p><div class="price">180₺</div></div></div>
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?burger"><div class="card-content"><h3>Burger</h3><p>Cheeseburger</p><div class="price">200₺</div></div></div>
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?pizza"><div class="card-content"><h3>Pizza</h3><p>İnce hamur</p><div class="price">220₺</div></div></div>
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?rice"><div class="card-content"><h3>Pilav & Tavuk</h3><p>Ev yemeği</p><div class="price">190₺</div></div></div>
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?noodles"><div class="card-content"><h3>Noodle</h3><p>Asya mutfağı</p><div class="price">170₺</div></div></div>
+    <div class="card ana"><img src="https://source.unsplash.com/400x300/?seafood"><div class="card-content"><h3>Deniz Ürünleri</h3><p>Taze karışım</p><div class="price">320₺</div></div></div>
+
+    <!-- TATLI -->
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?baklava"><div class="card-content"><h3>Baklava</h3><p>Şerbetli</p><div class="price">120₺</div></div></div>
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?cake"><div class="card-content"><h3>Çikolatalı Pasta</h3><p>Yoğun kakao</p><div class="price">130₺</div></div></div>
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?ice-cream"><div class="card-content"><h3>Dondurma</h3><p>Çeşitli aromalar</p><div class="price">90₺</div></div></div>
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?pudding"><div class="card-content"><h3>Puding</h3><p>Sütlü</p><div class="price">85₺</div></div></div>
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?cheesecake"><div class="card-content"><h3>Cheesecake</h3><p>Frambuazlı</p><div class="price">140₺</div></div></div>
+    <div class="card tatli"><img src="https://source.unsplash.com/400x300/?waffle"><div class="card-content"><h3>Waffle</h3><p>Çikolatalı</p><div class="price">150₺</div></div></div>
+
+    <!-- İÇECEK -->
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?coffee"><div class="card-content"><h3>Kahve</h3><p>Espresso</p><div class="price">70₺</div></div></div>
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?tea"><div class="card-content"><h3>Çay</h3><p>Demli</p><div class="price">30₺</div></div></div>
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?juice"><div class="card-content"><h3>Portakal Suyu</h3><p>Taze sıkım</p><div class="price">60₺</div></div></div>
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?cola"><div class="card-content"><h3>Kola</h3><p>Soğuk</p><div class="price">50₺</div></div></div>
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?smoothie"><div class="card-content"><h3>Smoothie</h3><p>Meyveli</p><div class="price">90₺</div></div></div>
+    <div class="card icecek"><img src="https://source.unsplash.com/400x300/?water"><div class="card-content"><h3>Su</h3><p>Doğal</p><div class="price">20₺</div></div></div>
+
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="fade">
+  <h2 class="title">Galeri</h2>
+  <div class="gallery">
+    <img src="https://source.unsplash.com/400x400/?restaurant">
+    <img src="https://source.unsplash.com/400x400/?food">
+    <img src="https://source.unsplash.com/400x400/?dining">
+    <img src="https://source.unsplash.com/400x400/?chef">
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="fade">
+  <h2 class="title">Yorumlar</h2>
+  <div class="slider">
+    <div class="review active">"Harika bir deneyimdi!" - Ayşe</div>
+    <div class="review">"Yemekler mükemmel!" - Mehmet</div>
+    <div class="review">"Kesinlikle tekrar geleceğim." - Elif</div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="fade">
+  <h2 class="title">Rezervasyon</h2>
+  <form>
+    <input type="text" placeholder="Ad Soyad">
+    <input type="email" placeholder="E-posta">
+    <input type="date">
+    <textarea placeholder="Not"></textarea>
+    <button class="btn">Gönder</button>
+  </form>
+</section>
+
+<!-- MAP -->
+<section class="fade">
+  <h2 class="title">Konum</h2>
+  <div class="map">Google Maps Alanı</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 LUXE Restaurant | Tüm hakları saklıdır
+</footer>
+
+<script>
+// =====================
+// MENU FİLTRE
+// =====================
+function filterMenu(cat){
+  let cards = document.querySelectorAll('.card');
+  cards.forEach(c=>{
+    if(cat === 'all' || c.classList.contains(cat)){
+      c.style.display='block';
+    }else{
+      c.style.display='none';
+    }
+  });
+}
+
+// =====================
+// FADE IN ANİMASYON
+// =====================
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+    }
+  });
+});
+
+document.querySelectorAll('.fade').forEach(el=>{
+  observer.observe(el);
+});
+
+// =====================
+// SLIDER
+// =====================
+let index = 0;
+const reviews = document.querySelectorAll('.review');
+
+setInterval(()=>{
+  reviews[index].classList.remove('active');
+  index = (index+1) % reviews.length;
+  reviews[index].classList.add('active');
+},3000);
+</script>
+
+</body>
+</html>
